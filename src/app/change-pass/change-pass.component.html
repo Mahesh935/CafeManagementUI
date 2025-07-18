@@ -1,0 +1,37 @@
+<div class="change-password-container">
+  <h2>Change Password *not working api now </h2>
+  <form #changePassForm="ngForm" (ngSubmit)="onChangePassword(changePassForm)">
+
+    <!-- Current Password -->
+    <div class="form-group">
+      <label for="currentPassword">Current Password</label>
+      <input type="password" id="currentPassword" name="currentPassword" class="form-control"required minlength="6"
+        [(ngModel)]="form.currentPassword" #currentPassword="ngModel"/>
+      <div class="error" *ngIf="currentPassword.invalid && currentPassword.touched">
+        Current password is required (min 6 chars)
+      </div>
+    </div>
+
+    <!-- New Password -->
+    <div class="form-group">
+      <label for="newPassword">New Password</label>
+      <input type="password" id="newPassword"name="newPassword"  class="form-control"  requiredminlength="6"
+        [(ngModel)]="form.newPassword" #newPassword="ngModel"/>
+      <div class="error" *ngIf="newPassword.invalid && newPassword.touched">
+        New password is required (min 6 chars)
+      </div>
+    </div>
+
+    <!-- Confirm New Password -->
+    <div class="form-group">
+      <label for="confirmPassword">Confirm New Password</label>
+      <input type="password" id="confirmPassword" name="confirmPassword" class="form-control" required
+        [pattern]="form.newPassword" [(ngModel)]="form.confirmPassword" #confirmPassword="ngModel"/>
+      <div class="error" *ngIf="confirmPassword.invalid && confirmPassword.touched">
+        Passwords must match
+      </div>
+    </div>
+
+    <button type="submit" [disabled]="changePassForm.invalid">Change Password</button>
+  </form>
+</div>

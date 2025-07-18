@@ -1,0 +1,62 @@
+
+.dashboard-wrapper {
+  padding: 2rem;
+}
+
+.dashboard-title {
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin-bottom: 2rem;
+  text-align: center;
+  color: #2c3e50;
+}
+.dashboard-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 2rem;
+  gap: 1.5rem;
+}
+
+.card {
+  background: linear-gradient(135deg, #f3f4f6, #ffffff);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  border-radius: 16px;
+  padding: 1rem;
+  width: 300px;
+  transition: transform 0.3s ease;
+  text-align: center;
+  cursor: pointer;
+
+  h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: #333;
+  }
+
+  p {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #4caf50;
+  }
+
+  button {
+    margin-top: 1.5rem;
+    padding: 0.3rem 1rem;
+    font-size: 1rem;
+    background-color: #4caf50;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+
+  button:hover {
+    background-color: #388e3c;
+  }
+
+  &:hover {
+    transform: translateY(-5px);
+  }
+}

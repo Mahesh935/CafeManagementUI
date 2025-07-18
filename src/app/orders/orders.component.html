@@ -1,0 +1,73 @@
+<div class="order-container">
+  <!-- Header -->
+  <div class="order-header">
+    <h2>Place Order</h2>
+    <button class="submit-btn">Submit / Get Bill</button>
+  </div>
+
+  <!-- Customer Info -->
+  <div class="customer-info">
+    <input type="text" placeholder="Customer Name" />
+    <input type="email" placeholder="Email" />
+    <input type="text" placeholder="Contact Number" />
+    <select>
+      <option disabled selected>Payment Method</option>
+      <option value="cash">Cash</option>
+      <option value="card">Card</option>
+      <option value="upi">UPI</option>
+    </select>
+  </div>
+
+  <!-- Product Row -->
+  <div class="product-row">
+    <select>
+      <option disabled selected>Select Category</option>
+      <option>Snacks</option>
+      <option>Drinks</option>
+    </select>
+
+    <select>
+      <option disabled selected>Select Product</option>
+      <option>Red Velvet Cake</option>
+      <option>Cold Coffee</option>
+    </select>
+
+    <input type="number" placeholder="Price" disabled />
+    <input type="number" placeholder="Quantity" />
+    <input type="number" placeholder="Total" disabled />
+
+    <button class="add-btn">Add</button>
+  </div>
+
+  <!-- Bill Summary -->
+  <div class="bill-summary">
+    <span><strong>Total Amount: ₹</strong> 0</span>
+  </div>
+
+  <!-- Product Table -->
+  <div class="order-table">
+    <table>
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Price (₹)</th>
+          <th>Quantity</th>
+          <th>Total (₹)</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Sample Row -->
+        <tr>
+          <td>Red Velvet Cake</td>
+          <td>700</td>
+          <td>1</td>
+          <td>700</td>
+          <td>
+            <button class="delete-btn">🗑️</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

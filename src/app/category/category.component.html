@@ -1,0 +1,46 @@
+<div class="category-container">
+  <!-- Add Category Button -->
+  <div class="header-row">
+    <h2>Category List</h2>
+     <div class="add-category-box">
+    <input type="text" class="add-input"placeholder="Enter new category" [(ngModel)]="newCategoryName"/>
+    <button class="add-button" (click)="addCategory()">Add</button>
+  </div>
+
+  </div>
+
+  <!-- Filter Input -->
+  <input type="text" class="filter-input" placeholder="Search category..." (keyup)="filterCat()" [(ngModel)]="filterText"/>
+
+  <div style="height:60vh;overflow-y: auto;">
+    <table class="category-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Category Name</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let category of categoryData ">
+          <td>{{ category.id }}</td>
+          <td>{{ category.name }}</td>
+          <td (click)="openEditPopup(category)"><mat-icon>edit</mat-icon></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<!-- pop up for edit -->
+ <!-- Edit Category Popup -->
+<div class="modal-overlay" *ngIf="showEditPopup">
+  <div class="modal-box">
+    <h3>Edit Category</h3>
+    <input type="text" class="modal-input" [(ngModel)]="editCategoryName" placeholder="Enter category name"/>
+    <div class="modal-actions">
+      <button class="save-btn" (click)="saveCategory()">Save</button>
+      <button class="cancel-btn" (click)="showEditPopup = false">Cancel</button>
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,77 @@
+<div class="product-container">
+  <!-- Add Product Section -->
+  <h2>Add Product</h2>
+  <div class="form-grid">
+    <input type="text" placeholder="Product Name" [(ngModel)]="product.name" />
+    <input type="text" placeholder="Price" [(ngModel)]="product.price" />
+    <input type="text" placeholder="Description" [(ngModel)]="product.description" />
+    <input type="text" placeholder="CategoryId" [(ngModel)]="product.categoryId" />
+    <button (click)="addProduct()">Add Product</button>
+  </div>
+
+  <h2>Product List *status checkbox-not working</h2>
+  <div style="height:50vh;overflow-y:auto">
+    <table class="product-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Price</th>
+            <th>CategoryId</th>
+            <th>CategoryName</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let prod of productList;">
+            <td>{{ prod.id }}</td>
+            <td>{{ prod.name }}</td>
+            <td>{{ prod.description }}</td>
+            <td>{{ prod.price }}</td>
+            <td>{{ prod.categoryId }}</td>
+            <td>{{ prod.categoryName }}</td>
+            <td>
+              <mat-icon (click)="openEditPopup(prod)">edit</mat-icon>
+              <mat-icon (click)="deleteProduct(prod.id)">delete</mat-icon>
+              <label class="switch">
+                <input type="checkbox" [(ngModel)]="prod.status" (change)="changeStatus(prod)">
+                <span class="slider round"></span>
+              </label>
+            </td>
+          </tr>
+        </tbody>
+    </table>
+  </div>
+
+</div>
+
+<!-- edit  Pop up -->
+<div class="popup-overlay" *ngIf="showPopup">
+  <div class="popup-box">
+    <h2>Edit Product</h2>
+
+    <form (ngSubmit)="updateProduct()" #editForm="ngForm">
+      <input type="hidden" [(ngModel)]="editProduct.id" name="id" />
+      <label>Name:</label>
+      <input type="text" [(ngModel)]="editProduct.name" name="name" required/>
+
+      <label>Price:</label>
+      <input type="number"  [(ngModel)]="editProduct.price"  name="price"  required/>
+
+      <label>Description:</label>
+      <textarea  [(ngModel)]="editProduct.description"  name="description"  rows="3"  required></textarea>
+
+      <label>Category ID:</label>
+      <input  type="number"  [(ngModel)]="editProduct.categoryId"  name="categoryId"  required/>
+
+      <div class="popup-actions">
+        <button type="submit">Update</button>
+        <button type="button" class="cancel-btn" (click)="closePopup()">
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+

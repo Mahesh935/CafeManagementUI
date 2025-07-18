@@ -1,0 +1,100 @@
+/* app.component.scss or app.component.css */
+*{
+  margin:0px;
+  padding:0px;
+  box-sizing: border-box;
+}
+
+.main{
+  height:100%;
+  width:100%;
+
+}
+
+.app-container {
+  width:100%;
+  height:100%;
+  background: #62a1e0;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+  color: #333;
+
+
+}
+
+/* Button base style */
+button {
+  padding: 10px 20px;
+  border: none;
+  background-color: #007acc;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.3s ease;
+}
+
+button:hover {
+  background-color: #005fa3;
+}
+
+.changePass{
+  border:1px solid gray;
+  color:white;
+  font-size: 15px;
+}
+.listItem{
+  padding:10px;
+  border:1px solid gray;
+  border-radius:5px;
+  color:white;
+  font-size: 20px;
+  background-color:rgb(153, 87, 214);
+}
+
+.userPopUp{
+    height: 100px;
+    width: 200px;
+    position: absolute;
+    right: 10px;
+    top: 37px;
+    padding: 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-radius: 5px;
+    background-color: rgb(147, 94, 197);
+}
+/* footer css */
+.app-footer {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  height: 48px;
+  background-color: #042648;
+  border-top: 1px solid #ddd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: #ece9e9;
+  z-index: 999;
+}
+
+.footer-content {
+  color:white;
+  max-width: 1200px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-content a {
+  color: #007bff;
+  text-decoration: none;
+  margin: 0 6px;
+}
+
+.footer-content a:hover {
+  text-decoration: underline;
+}
+
