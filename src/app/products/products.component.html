@@ -35,9 +35,9 @@
               <mat-icon (click)="openEditPopup(prod)">edit</mat-icon>
               <mat-icon (click)="deleteProduct(prod.id)">delete</mat-icon>
               <label class="switch">
-                <input type="checkbox" [(ngModel)]="prod.status" (change)="changeStatus(prod)">
-                <span class="slider round"></span>
-              </label>
+              <input type="checkbox" [(ngModel)]="prod.status" (change)="changeStatus(prod)">
+              <span class="slider"></span>
+            </label>
             </td>
           </tr>
         </tbody>

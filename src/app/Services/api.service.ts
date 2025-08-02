@@ -27,6 +27,15 @@ export class ApiService {
   changePassword(data:any){
     return this.http.post(this.apiUrl+'/user/changePassword',data);
   }
+
+   getAllUser(){
+    return this.http.get(this.apiUrl+'/user/getAllUser');
+   }
+
+   updateUserStatus(data:any){
+    return this.http.put(this.apiUrl+'/user/updateUser',data, { responseType: 'text' });
+   }
+
   /* dashboard Api */
   dashboardDetails(){
     return this.http.get(this.apiUrl+'/dashboard/details');
@@ -76,19 +85,19 @@ export class ApiService {
   }
 
 /* Bills Apis */
-  generateReport(id:number){
-    return this.http.get(this.apiUrl+'/bill/generateReport');
+  generateReport(data:any){
+    return this.http.post(this.apiUrl+'/bill/generateReport',data,{ responseType: 'text' });
   }
 
-  getBills(id:number){
+  getBills(){
     return this.http.get(this.apiUrl+'/bill/getBills');
   }
 
   getPdf(data:any){
-    return this.http.get(this.apiUrl+'/bill/getPdf',data);
+    return this.http.post(this.apiUrl+'/bill/getPdf',data,{responseType: 'blob'});
   }
 
   deleteBill(id:number){
-    return this.http.get(this.apiUrl+'/bill/deleteBill'+id);
+    return this.http.delete(this.apiUrl+'/bill/deleteBill/'+id);
   }
 }

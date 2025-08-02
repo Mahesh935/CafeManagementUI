@@ -1,0 +1,28 @@
+
+  <div class="product-container">
+    <div style="display:flex;justify-content: end;padding-right: 10px;">
+     <i class="fa fa-times close-icon" style="font-size:20px" (click)="onClose()"></i>
+    </div>
+    <h2>Products</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Category</th>
+          <th>Price (₹)</th>
+          <th>Quantity</th>
+          <th>Total (₹)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let i of products">
+          <td data-label="Product">{{i.name}}</td>
+          <td data-label="Category">{{i.category}}</td>
+          <td data-label="Price (₹)">{{i.price}}</td>
+          <td data-label="Quantity">{{i.quantity}}</td>
+          <td data-label="Total (₹)">{{i.total}}</td>
+        </tr>
+        <!-- More rows can be added below -->
+      </tbody>
+    </table>
+  </div>

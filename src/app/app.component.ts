@@ -26,7 +26,7 @@ export class AppComponent {
   token:any='';
   showLogin:boolean=false;
   showChangePassPopUp:boolean=false;
-  listItem=['Dashboard',"Category","Product","Order"];
+  listItem=['Dashboard',"Category","Product","Order","Bills","Users"];
   userEmail:any='';
   userRole:any='';
   showProfile:boolean=false;
@@ -62,14 +62,20 @@ showUserProfile(){
    if(item==='Dashboard'){
     this.router.navigate(['dashboard']);
    }
-    if(item==='Category'){
+   if(item==='Category'){
       this.router.navigate(['category']);
    }
-    if(item==='Product'){
+   if(item==='Product'){
     this.router.navigate(['product']);
    }
-    if(item==='Order'){
+   if(item==='Order'){
     this.router.navigate(['order']);
+   }
+   if(item==='Bills'){
+    this.router.navigate(['bill']);
+   }
+   if(item==='Users'){
+    this.router.navigate(['users']);
    }
   }
 

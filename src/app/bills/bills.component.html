@@ -1,0 +1,43 @@
+
+  <div class="container" style="position: relative;">
+    <h1>Bills</h1>
+
+    <div class="filter-box">
+      <input type="text" placeholder="🔍 Search by name, email, contact...">
+    </div>
+    <div style="height:60vh;overflow-y: auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Contact</th>
+            <th>Payment</th>
+            <th>Total</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let i of billList">
+            <td data-label="Name">{{i.name}}</td>
+            <td data-label="Email">{{i.email}}</td>
+            <td data-label="Contact">{{i.contactNumber}}</td>
+            <td data-label="Payment">{{i.paymentMethod}}</td>
+            <td data-label="Total">{{i.total}}</td>
+            <td data-label="Action" class="action-icons">
+              <i class="fa fa-eye view-icon" (click)="viewProducts(i.productDetails)"></i>
+              <i class="fas fa-file-pdf" title="Download PDF" (click)="downloadPdf(i)"></i>
+              <i class="fa fa-trash delete-icon" (click)="deleteBill(i.id)"></i>
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+    <!-- for product view popup -->
+    <div *ngIf="showPopUp"style="position: absolute;top:32%;left:15%;" >
+      <app-bill-view-products (close)="closePopUp($event)" [products]="products"></app-bill-view-products>
+    </div>
+  </div>
+
+

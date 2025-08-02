@@ -1,0 +1,29 @@
+ <div class="container">
+    <h2>Manage Users</h2>
+    <p style="text-align:end">*If Status is InActive user can't LogIn</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Id</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Contact Number</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let i of allUsers">
+          <td>{{i.id}}</td>
+          <td>{{i.name}}</td>
+          <td>{{i.email}}</td>
+          <td>{{i.contactNumber}}</td>
+          <td >
+             <label class="switch">
+              <input type="checkbox" [(ngModel)]="i.status" (change)="updateUserStatus(i.id,i.status)">
+              <span class="slider"></span>
+            </label>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
